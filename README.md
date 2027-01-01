@@ -15,18 +15,20 @@
 | **GitHub Pages (백업)** | https://cmj6517.github.io/kaist-lecture-hub/ |
 | **GitHub 저장소** | https://github.com/cmj6517/kaist-lecture-hub (public · `main` 푸시 시 자동 배포) |
 
-## 포함된 7개 과정 (실제 파일 기준 집계)
+## 포함된 7개 과정 (실제 파일 기준 집계 · 표시 순서)
 
 | # | 과정 | 분류 | 강의 | 슬라이드 | 재생 시간(실측) | 사이트 |
 |---|---|---|---|---|---|---|
-| 1 | 미국 변호사시험 Torts 6강 | 법·시험 | 6 | 72 | 57분 39초 | [Vercel](https://kaist-us-bar-torts-6.vercel.app/) · [Pages](https://cmj6517.github.io/kaist-us-bar-torts-6/) |
-| 2 | 다크 팩토리 & 피지컬 AI 10강 | AI·테크 | 10 | 120 | 1시간 46분 48초 | [Vercel](https://kaist-dark-factory-physical-ai.vercel.app/) · [Pages](https://cmj6517.github.io/kaist-dark-factory-physical-ai/) |
-| 3 | AI 리터러시 & 실전 프롬프트 3강 | AI·테크 | 3 | 36 | 31분 35초 | [Vercel](https://kaist-ai-literacy-3.vercel.app/) · [Pages](https://cmj6517.github.io/kaist-ai-literacy-3/) |
-| 4 | AI 마케팅 자동화 시스템 3강 | AI·테크 | 3 | 36 | 32분 13초 | [Vercel](https://kaist-ai-marketing-lecture.vercel.app/) · [Pages](https://cmj6517.github.io/kaist-ai-marketing-lecture/) |
-| 5 | AI 에이전트로 비즈니스 모델 만들기 20강 (국문) | 창업·BM | 20 | 390 | 5시간 50분 10초 | [Pages](https://cmj6517.github.io/ai-agent-bm/) |
-| 6 | Building Business Models with AI Agents — 10 Lectures (영문) | 영문 | 10 | 170 | 2시간 39분 50초 | [Pages](https://cmj6517.github.io/ai-agent-bm-en/) |
-| 7 | 1인 창업가 과정 · 1주차 4강 | 창업·BM | 4 | 50 | 40분 34초 | [Vercel](https://solopreneur-week1.vercel.app/) |
+| 1 | 다크 팩토리 & 피지컬 AI 10강 | AI·테크 | 10 | 120 | 1시간 46분 48초 | [Vercel](https://kaist-dark-factory-physical-ai.vercel.app/) · [Pages](https://cmj6517.github.io/kaist-dark-factory-physical-ai/) |
+| 2 | AI 리터러시 & 실전 프롬프트 3강 | AI·테크 | 3 | 36 | 31분 35초 | [Vercel](https://kaist-ai-literacy-3.vercel.app/) · [Pages](https://cmj6517.github.io/kaist-ai-literacy-3/) |
+| 3 | AI 마케팅 자동화 시스템 3강 | AI·테크 | 3 | 36 | 32분 13초 | [Vercel](https://kaist-ai-marketing-lecture.vercel.app/) · [Pages](https://cmj6517.github.io/kaist-ai-marketing-lecture/) |
+| 4 | AI 에이전트로 비즈니스 모델 만들기 20강 (국문) | 창업·BM | 20 | 390 | 5시간 50분 10초 | [Pages](https://cmj6517.github.io/ai-agent-bm/) |
+| 5 | Building Business Models with AI Agents — 10 Lectures (영문) | 영문 | 10 | 170 | 2시간 39분 50초 | [Pages](https://cmj6517.github.io/ai-agent-bm-en/) |
+| 6 | 1인 창업가 과정 · 1주차 4강 | 창업·BM | 4 | 50 | 40분 34초 | [Vercel](https://solopreneur-week1.vercel.app/) |
+| 7 | 미국 변호사시험 Torts 6강 | 법·시험 | 6 | 72 | 57분 39초 | [Vercel](https://kaist-us-bar-torts-6.vercel.app/) · [Pages](https://cmj6517.github.io/kaist-us-bar-torts-6/) |
 | | **합계** | | **56** | **874** | **12시간 58분 49초** | |
+
+> 2027-01-01: 미국 변호사시험 Torts 6강을 과정 목록 **맨 마지막(7번째)** 으로 이동(삭제 아님, KPI·구성 그대로). `assets/courses.js`의 `courses` 배열 순서가 카드 그리드 순서이며, 히어로 쇼케이스·티커 리본에서도 Torts 항목이 맨 뒤에 놓입니다.
 
 **집계 기준** — 강의 수·슬라이드 수는 각 과정 포털의 실제 데이터 파일(`data/course.js`)과 슬라이드 파일 개수를, 재생 시간은 강의별 통짜 오디오 트랙의 **실측 길이(ffprobe)** 를 합산했습니다(오디오 56편, 합계 46,729.17초). 모든 강의는 음성 오디오 트랙이 포함된 강의입니다. 모든 수치는 2027-01-01 작업 시점의 실제 파일 기준입니다.
 

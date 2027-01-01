@@ -36,201 +36,6 @@ window.HUB_DATA = {
  ],
  "courses": [
   {
-   "id": "torts",
-   "title": "미국 변호사시험 Torts 6강",
-   "short": "Torts 6강",
-   "cat": [
-    "law"
-   ],
-   "lang": "ko",
-   "summary": "MBE 불법행위법 6강 — 고의 불법행위부터 과실·엄격책임·명예훼손, MBE 실전 전략까지",
-   "desc": "미국 변호사시험(MBE) Torts 전 범위를 6강 72장으로. 고의 불법행위(신체·재산)와 항변, 과실(Duty·Breach·인과·배상·항변), 엄격책임·제조물책임, 명예훼손·사생활·사용자책임, MBE 3초 오답 소거 루틴과 전 범위 치트시트.",
-   "tags": [
-    "Torts",
-    "불법행위법",
-    "MBE",
-    "미국 변호사시험",
-    "Negligence",
-    "Strict Liability",
-    "Defamation"
-   ],
-   "cover": "assets/covers/torts.jpg",
-   "urls": [
-    {
-     "label": "Vercel",
-     "url": "https://kaist-us-bar-torts-6.vercel.app/",
-     "primary": true,
-     "frame": false
-    },
-    {
-     "label": "GitHub Pages",
-     "url": "https://cmj6517.github.io/kaist-us-bar-torts-6/",
-     "primary": false,
-     "frame": true
-    }
-   ],
-   "frameNote": "Vercel 도메인은 보안 헤더(X-Frame-Options: SAMEORIGIN)로 iframe 임베드를 차단합니다. 내장 뷰어는 같은 강의가 올라간 GitHub Pages 백업에서 재생되고, ‘새 창에서 열기’는 Vercel 원본으로 연결됩니다.",
-   "extras": [
-    {
-     "label": "전 범위 치트시트 PDF",
-     "href": "pdf/torts-cheatsheet.pdf",
-     "meta": "A4 4쪽"
-    }
-   ],
-   "lectures": [
-    {
-     "no": 1,
-     "label": "제1강",
-     "title": "Torts의 큰 그림 & 고의 불법행위 I (신체)",
-     "sec": 568.64,
-     "slides": 12,
-     "link": "#/lec1/1",
-     "pdf": "pdf/lec1.pdf",
-     "desc": "Torts vs Contract vs Criminal · 4대 영역 지도 · Intent(Purpose·Substantial Certainty) · Transferred Intent · Battery(Vosburg v. Putney) · Assault · False Imprisonment · IIED(Bystander) · MBE 함정 비교표 · 미니 퀴즈",
-     "kw": "",
-     "slideTitles": [
-      "표지 — 미국변호사시험 Torts 6강 제1강",
-      "Torts란 무엇인가 — Contract·Criminal과의 구분",
-      "Torts 4대 영역 지도 — 고의·과실·엄격책임·명예훼손",
-      "Intent(고의)의 정의 — Purpose와 Substantial Certainty",
-      "Transferred Intent(이전되는 고의)",
-      "Battery — 요건과 Vosburg v. Putney",
-      "Assault — 요건과 Battery와의 차이",
-      "False Imprisonment — 요건과 구금의 인식",
-      "IIED — 요건과 Bystander 규칙",
-      "MBE 함정 — 네 가지 고의 불법행위 비교표",
-      "미니 퀴즈 3문항 — 요건으로 확인하기",
-      "제1강 정리 & 다음 강 예고"
-     ]
-    },
-    {
-     "no": 2,
-     "label": "제2강",
-     "title": "고의 불법행위 II (재산) & 항변사유 (Defenses)",
-     "sec": 570.09,
-     "slides": 12,
-     "link": "#/lec2/1",
-     "pdf": "pdf/lec2.pdf",
-     "desc": "Trespass to Land · Trespass to Chattels vs Conversion · Consent(명시·묵시·범위 초과) · Self-Defense & Defense of Others · Defense of Property(Katko v. Briney) · Necessity(Public vs Private, Vincent v. Lake Erie) · Shopkeeper's Privilege · Discipline & Arrest · MBE 함정",
-     "kw": "",
-     "slideTitles": [
-      "표지 — 고의 불법행위 II (재산) & 항변사유 제2강",
-      "Trespass to Land — 요건과 손해 없는 침입",
-      "Trespass to Chattels vs Conversion — 손해배상 기준 차이",
-      "Consent — 명시·묵시·범위 초과",
-      "Self-Defense & Defense of Others — 비례 원칙과 치명적 무력",
-      "Defense of Property — 치명적 무력 금지와 Katko v. Briney",
-      "Necessity — Public vs Private, Vincent v. Lake Erie",
-      "Shopkeeper's Privilege — 합리적 의심·시간·방식",
-      "Discipline · Arrest — 징계와 체포의 항변",
-      "MBE 함정 — 항변사유 네 가지 비교",
-      "사례 적용 — 세 가지 퀴즈",
-      "제2강 정리 & 다음 강 예고"
-     ]
-    },
-    {
-     "no": 3,
-     "label": "제3강",
-     "title": "과실 불법행위 I: 주의의무(Duty)와 위반(Breach)",
-     "sec": 577.0,
-     "slides": 12,
-     "link": "#/lec3/1",
-     "pdf": "pdf/lec3.pdf",
-     "desc": "Negligence 4요건 · Standard of Care(Reasonable Person·아동·전문가) · Foreseeability & Palsgraf(Cardozo vs Andrews) · Affirmative Duty(No Duty to Rescue 예외 4가지) · Landowner Duties(Trespasser·Licensee·Invitee) · Learned Hand Formula(B < P × L) · Negligence Per Se · Res Ipsa Loquitur(Byrne v. Boadle)",
-     "kw": "",
-     "slideTitles": [
-      "표지 — 과실 불법행위 I: Duty와 Breach 제3강",
-      "Negligence 4요건 — Duty · Breach · Causation · Damages",
-      "Standard of Care — Reasonable Person 기준",
-      "아동과 전문가의 기준 — 별도의 Standard of Care",
-      "Foreseeability & Palsgraf — Cardozo vs Andrews",
-      "Affirmative Duty — 부작위 의무의 원칙과 예외 4가지",
-      "Landowner Duties — Trespasser · Licensee · Invitee",
-      "Breach — Learned Hand Formula (B < P × L)",
-      "Negligence Per Se — 법령 위반이 곧 과실",
-      "Res Ipsa Loquitur — Byrne v. Boadle",
-      "MBE 함정 & 미니 퀴즈",
-      "제3강 정리 & 다음 강 예고"
-     ]
-    },
-    {
-     "no": 4,
-     "label": "제4강",
-     "title": "과실 불법행위 II: 인과관계·손해배상·항변",
-     "sec": 553.16,
-     "slides": 12,
-     "link": "#/lec4/1",
-     "pdf": "pdf/lec4.pdf",
-     "desc": "Actual Cause(But-For·Substantial Factor) · Alternative Liability(Summers v. Tice) · Proximate Cause(Foreseeability) · Eggshell Skull Rule · Intervening vs Superseding Cause · Damages(Collateral Source Rule·Mitigation) · NIED(Zone of Danger vs Bystander) · Contributory·Last Clear Chance·Comparative·Assumption of Risk",
-     "kw": "",
-     "slideTitles": [
-      "표지 — 과실 불법행위 II: 인과관계·손해배상·항변 제4강",
-      "Actual Cause — But-For Test와 Substantial Factor",
-      "Alternative Liability — Summers v. Tice",
-      "Proximate Cause — 예견 가능성과 위험의 범위",
-      "Eggshell Skull Rule & Intervening vs Superseding Cause",
-      "Damages — 배상의 범위와 Collateral Source Rule",
-      "NIED — Zone of Danger vs Bystander",
-      "Defenses I — Contributory Negligence & Last Clear Chance",
-      "Defenses II — Comparative Negligence & Assumption of Risk",
-      "MBE 함정 — 인과관계·배상·항변 여섯 가지",
-      "종합 사례 퀴즈 — 인과관계·대안책임·비교과실",
-      "제4강 정리 & 다음 강 예고"
-     ]
-    },
-    {
-     "no": 5,
-     "label": "제5강",
-     "title": "엄격책임 & 제조물책임 (Strict Liability & Products Liability)",
-     "sec": 582.82,
-     "slides": 12,
-     "link": "#/lec5/1",
-     "pdf": "pdf/lec5.pdf",
-     "desc": "Wild vs Domestic Animals(One-Bite Rule) · Abnormally Dangerous Activities(6요소) · 제조물 책임 3대 청구원인(Strict Liability·Negligence·Breach of Warranty) · Strict Liability 5요건(Commercial Supplier) · Defect 3유형(Manufacturing·Design·Failure to Warn) · Defenses(Comparative·Misuse·Assumption of Risk) · Learned Intermediary",
-     "kw": "",
-     "slideTitles": [
-      "표지 — 엄격책임 & 제조물책임 제5강",
-      "Strict Liability 개요 — Wild Animals vs Domestic Animals",
-      "가축의 예외 & Abnormally Dangerous Activities 6요소",
-      "Products Liability 3대 청구원인",
-      "Strict Liability 5요건 — Commercial Supplier가 필수",
-      "Manufacturing Defect — 설계에서 벗어난 제품",
-      "Design Defect — Consumer Expectation vs Risk-Utility",
-      "Failure to Warn — 경고의 결함과 Learned Intermediary",
-      "Defenses — Comparative · Misuse · Assumption of Risk",
-      "MBE 함정 — 제조물 책임 여섯 가지",
-      "사례 퀴즈 — 상업적 판매자·결함 유형·경고",
-      "제5강 정리 & 다음 강 예고"
-     ]
-    },
-    {
-     "no": 6,
-     "label": "제6강",
-     "title": "명예훼손·사생활·사용자책임 & MBE 실전 전략",
-     "sec": 607.75,
-     "slides": 12,
-     "link": "#/lec6/1",
-     "pdf": "pdf/lec6.pdf",
-     "desc": "Defamation Common Law 4요건(Libel vs Slander·Slander Per Se 4종) · Constitutional Limitations(NYT v. Sullivan Actual Malice·Gertz) · Privacy 4유형(Intrusion·Appropriation·False Light·Public Disclosure) · Nuisance(Private vs Public) · Vicarious Liability(Respondeat Superior·Frolic vs Detour·Independent Contractor) · Joint & Several(Contribution vs Indemnity) · MBE 3초 오답 소거 루틴 · 전 범위 치트시트",
-     "kw": "",
-     "slideTitles": [
-      "표지 — 명예훼손·사생활·사용자책임 & MBE 실전 전략 제6강",
-      "Defamation Common Law 4요건 — Libel vs Slander·Slander Per Se",
-      "Constitutional Limitations — Actual Malice와 Gertz",
-      "Defamation의 항변 — Truth·Privilege",
-      "Privacy 4유형 — Intrusion·Appropriation·False Light·Public Disclosure",
-      "Nuisance — Private vs Public Nuisance와 구제수단",
-      "Vicarious Liability — Respondeat Superior와 Frolic vs Detour",
-      "Joint & Several Liability — Contribution vs Indemnity",
-      "MBE 3초 오답 소거 루틴",
-      "전 범위 치트시트 — 6강 핵심 한 장 요약",
-      "MBE 실전 예제 — 사례 세 가지",
-      "6강 마무리 — Torts 전체 지도와 감사 인사"
-     ]
-    }
-   ]
-  },
-  {
    "id": "dark-factory",
    "title": "다크 팩토리 & 피지컬 AI 10강",
    "short": "다크 팩토리 & 피지컬 AI",
@@ -1908,6 +1713,201 @@ window.HUB_DATA = {
       "후보 하나를 정합니다",
       "1주차 과제 — 한 장, 다섯 칸",
       "오늘의 핵심, 세 문장"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "torts",
+   "title": "미국 변호사시험 Torts 6강",
+   "short": "Torts 6강",
+   "cat": [
+    "law"
+   ],
+   "lang": "ko",
+   "summary": "MBE 불법행위법 6강 — 고의 불법행위부터 과실·엄격책임·명예훼손, MBE 실전 전략까지",
+   "desc": "미국 변호사시험(MBE) Torts 전 범위를 6강 72장으로. 고의 불법행위(신체·재산)와 항변, 과실(Duty·Breach·인과·배상·항변), 엄격책임·제조물책임, 명예훼손·사생활·사용자책임, MBE 3초 오답 소거 루틴과 전 범위 치트시트.",
+   "tags": [
+    "Torts",
+    "불법행위법",
+    "MBE",
+    "미국 변호사시험",
+    "Negligence",
+    "Strict Liability",
+    "Defamation"
+   ],
+   "cover": "assets/covers/torts.jpg",
+   "urls": [
+    {
+     "label": "Vercel",
+     "url": "https://kaist-us-bar-torts-6.vercel.app/",
+     "primary": true,
+     "frame": false
+    },
+    {
+     "label": "GitHub Pages",
+     "url": "https://cmj6517.github.io/kaist-us-bar-torts-6/",
+     "primary": false,
+     "frame": true
+    }
+   ],
+   "frameNote": "Vercel 도메인은 보안 헤더(X-Frame-Options: SAMEORIGIN)로 iframe 임베드를 차단합니다. 내장 뷰어는 같은 강의가 올라간 GitHub Pages 백업에서 재생되고, ‘새 창에서 열기’는 Vercel 원본으로 연결됩니다.",
+   "extras": [
+    {
+     "label": "전 범위 치트시트 PDF",
+     "href": "pdf/torts-cheatsheet.pdf",
+     "meta": "A4 4쪽"
+    }
+   ],
+   "lectures": [
+    {
+     "no": 1,
+     "label": "제1강",
+     "title": "Torts의 큰 그림 & 고의 불법행위 I (신체)",
+     "sec": 568.64,
+     "slides": 12,
+     "link": "#/lec1/1",
+     "pdf": "pdf/lec1.pdf",
+     "desc": "Torts vs Contract vs Criminal · 4대 영역 지도 · Intent(Purpose·Substantial Certainty) · Transferred Intent · Battery(Vosburg v. Putney) · Assault · False Imprisonment · IIED(Bystander) · MBE 함정 비교표 · 미니 퀴즈",
+     "kw": "",
+     "slideTitles": [
+      "표지 — 미국변호사시험 Torts 6강 제1강",
+      "Torts란 무엇인가 — Contract·Criminal과의 구분",
+      "Torts 4대 영역 지도 — 고의·과실·엄격책임·명예훼손",
+      "Intent(고의)의 정의 — Purpose와 Substantial Certainty",
+      "Transferred Intent(이전되는 고의)",
+      "Battery — 요건과 Vosburg v. Putney",
+      "Assault — 요건과 Battery와의 차이",
+      "False Imprisonment — 요건과 구금의 인식",
+      "IIED — 요건과 Bystander 규칙",
+      "MBE 함정 — 네 가지 고의 불법행위 비교표",
+      "미니 퀴즈 3문항 — 요건으로 확인하기",
+      "제1강 정리 & 다음 강 예고"
+     ]
+    },
+    {
+     "no": 2,
+     "label": "제2강",
+     "title": "고의 불법행위 II (재산) & 항변사유 (Defenses)",
+     "sec": 570.09,
+     "slides": 12,
+     "link": "#/lec2/1",
+     "pdf": "pdf/lec2.pdf",
+     "desc": "Trespass to Land · Trespass to Chattels vs Conversion · Consent(명시·묵시·범위 초과) · Self-Defense & Defense of Others · Defense of Property(Katko v. Briney) · Necessity(Public vs Private, Vincent v. Lake Erie) · Shopkeeper's Privilege · Discipline & Arrest · MBE 함정",
+     "kw": "",
+     "slideTitles": [
+      "표지 — 고의 불법행위 II (재산) & 항변사유 제2강",
+      "Trespass to Land — 요건과 손해 없는 침입",
+      "Trespass to Chattels vs Conversion — 손해배상 기준 차이",
+      "Consent — 명시·묵시·범위 초과",
+      "Self-Defense & Defense of Others — 비례 원칙과 치명적 무력",
+      "Defense of Property — 치명적 무력 금지와 Katko v. Briney",
+      "Necessity — Public vs Private, Vincent v. Lake Erie",
+      "Shopkeeper's Privilege — 합리적 의심·시간·방식",
+      "Discipline · Arrest — 징계와 체포의 항변",
+      "MBE 함정 — 항변사유 네 가지 비교",
+      "사례 적용 — 세 가지 퀴즈",
+      "제2강 정리 & 다음 강 예고"
+     ]
+    },
+    {
+     "no": 3,
+     "label": "제3강",
+     "title": "과실 불법행위 I: 주의의무(Duty)와 위반(Breach)",
+     "sec": 577.0,
+     "slides": 12,
+     "link": "#/lec3/1",
+     "pdf": "pdf/lec3.pdf",
+     "desc": "Negligence 4요건 · Standard of Care(Reasonable Person·아동·전문가) · Foreseeability & Palsgraf(Cardozo vs Andrews) · Affirmative Duty(No Duty to Rescue 예외 4가지) · Landowner Duties(Trespasser·Licensee·Invitee) · Learned Hand Formula(B < P × L) · Negligence Per Se · Res Ipsa Loquitur(Byrne v. Boadle)",
+     "kw": "",
+     "slideTitles": [
+      "표지 — 과실 불법행위 I: Duty와 Breach 제3강",
+      "Negligence 4요건 — Duty · Breach · Causation · Damages",
+      "Standard of Care — Reasonable Person 기준",
+      "아동과 전문가의 기준 — 별도의 Standard of Care",
+      "Foreseeability & Palsgraf — Cardozo vs Andrews",
+      "Affirmative Duty — 부작위 의무의 원칙과 예외 4가지",
+      "Landowner Duties — Trespasser · Licensee · Invitee",
+      "Breach — Learned Hand Formula (B < P × L)",
+      "Negligence Per Se — 법령 위반이 곧 과실",
+      "Res Ipsa Loquitur — Byrne v. Boadle",
+      "MBE 함정 & 미니 퀴즈",
+      "제3강 정리 & 다음 강 예고"
+     ]
+    },
+    {
+     "no": 4,
+     "label": "제4강",
+     "title": "과실 불법행위 II: 인과관계·손해배상·항변",
+     "sec": 553.16,
+     "slides": 12,
+     "link": "#/lec4/1",
+     "pdf": "pdf/lec4.pdf",
+     "desc": "Actual Cause(But-For·Substantial Factor) · Alternative Liability(Summers v. Tice) · Proximate Cause(Foreseeability) · Eggshell Skull Rule · Intervening vs Superseding Cause · Damages(Collateral Source Rule·Mitigation) · NIED(Zone of Danger vs Bystander) · Contributory·Last Clear Chance·Comparative·Assumption of Risk",
+     "kw": "",
+     "slideTitles": [
+      "표지 — 과실 불법행위 II: 인과관계·손해배상·항변 제4강",
+      "Actual Cause — But-For Test와 Substantial Factor",
+      "Alternative Liability — Summers v. Tice",
+      "Proximate Cause — 예견 가능성과 위험의 범위",
+      "Eggshell Skull Rule & Intervening vs Superseding Cause",
+      "Damages — 배상의 범위와 Collateral Source Rule",
+      "NIED — Zone of Danger vs Bystander",
+      "Defenses I — Contributory Negligence & Last Clear Chance",
+      "Defenses II — Comparative Negligence & Assumption of Risk",
+      "MBE 함정 — 인과관계·배상·항변 여섯 가지",
+      "종합 사례 퀴즈 — 인과관계·대안책임·비교과실",
+      "제4강 정리 & 다음 강 예고"
+     ]
+    },
+    {
+     "no": 5,
+     "label": "제5강",
+     "title": "엄격책임 & 제조물책임 (Strict Liability & Products Liability)",
+     "sec": 582.82,
+     "slides": 12,
+     "link": "#/lec5/1",
+     "pdf": "pdf/lec5.pdf",
+     "desc": "Wild vs Domestic Animals(One-Bite Rule) · Abnormally Dangerous Activities(6요소) · 제조물 책임 3대 청구원인(Strict Liability·Negligence·Breach of Warranty) · Strict Liability 5요건(Commercial Supplier) · Defect 3유형(Manufacturing·Design·Failure to Warn) · Defenses(Comparative·Misuse·Assumption of Risk) · Learned Intermediary",
+     "kw": "",
+     "slideTitles": [
+      "표지 — 엄격책임 & 제조물책임 제5강",
+      "Strict Liability 개요 — Wild Animals vs Domestic Animals",
+      "가축의 예외 & Abnormally Dangerous Activities 6요소",
+      "Products Liability 3대 청구원인",
+      "Strict Liability 5요건 — Commercial Supplier가 필수",
+      "Manufacturing Defect — 설계에서 벗어난 제품",
+      "Design Defect — Consumer Expectation vs Risk-Utility",
+      "Failure to Warn — 경고의 결함과 Learned Intermediary",
+      "Defenses — Comparative · Misuse · Assumption of Risk",
+      "MBE 함정 — 제조물 책임 여섯 가지",
+      "사례 퀴즈 — 상업적 판매자·결함 유형·경고",
+      "제5강 정리 & 다음 강 예고"
+     ]
+    },
+    {
+     "no": 6,
+     "label": "제6강",
+     "title": "명예훼손·사생활·사용자책임 & MBE 실전 전략",
+     "sec": 607.75,
+     "slides": 12,
+     "link": "#/lec6/1",
+     "pdf": "pdf/lec6.pdf",
+     "desc": "Defamation Common Law 4요건(Libel vs Slander·Slander Per Se 4종) · Constitutional Limitations(NYT v. Sullivan Actual Malice·Gertz) · Privacy 4유형(Intrusion·Appropriation·False Light·Public Disclosure) · Nuisance(Private vs Public) · Vicarious Liability(Respondeat Superior·Frolic vs Detour·Independent Contractor) · Joint & Several(Contribution vs Indemnity) · MBE 3초 오답 소거 루틴 · 전 범위 치트시트",
+     "kw": "",
+     "slideTitles": [
+      "표지 — 명예훼손·사생활·사용자책임 & MBE 실전 전략 제6강",
+      "Defamation Common Law 4요건 — Libel vs Slander·Slander Per Se",
+      "Constitutional Limitations — Actual Malice와 Gertz",
+      "Defamation의 항변 — Truth·Privilege",
+      "Privacy 4유형 — Intrusion·Appropriation·False Light·Public Disclosure",
+      "Nuisance — Private vs Public Nuisance와 구제수단",
+      "Vicarious Liability — Respondeat Superior와 Frolic vs Detour",
+      "Joint & Several Liability — Contribution vs Indemnity",
+      "MBE 3초 오답 소거 루틴",
+      "전 범위 치트시트 — 6강 핵심 한 장 요약",
+      "MBE 실전 예제 — 사례 세 가지",
+      "6강 마무리 — Torts 전체 지도와 감사 인사"
      ]
     }
    ]
