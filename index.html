@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAIST 창업원 최명재 교수 · 통합 인강 허브</title>
+<meta name="description" content="KAIST 창업원 최명재 교수의 온라인 강의 통합 허브. AI·테크, 창업·비즈니스 모델, 법·시험, 영문, 창업특강 — 8개 과정 57개 강의 903장 슬라이드를 한 곳에서 검색하고 골라 바로 듣습니다.">
+<meta name="author" content="KAIST 창업원 최명재 교수">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23004191'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='900' text-anchor='middle' fill='%23fff' font-family='Arial'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header" id="site-header">
+  <div class="header-in">
+    <a class="brand" href="#top" aria-label="통합 인강 허브 맨 위로">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-tx">
+        <span class="brand-org">KAIST 창업원 · 최명재 교수</span>
+        <span class="brand-title">통합 인강 허브</span>
+      </span>
+    </a>
+    <nav class="head-nav" aria-label="페이지 바로가기">
+      <a href="#courses" class="hn-link">강의 목록</a>
+      <a href="#recent" class="hn-link" id="nav-recent" hidden>이어 듣기</a>
+    </nav>
+    <span class="header-logo">
+      <img src="assets/kaist-logo.png" alt="KAIST" width="151" height="45">
+    </span>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ───────────── 히어로 + KPI ───────────── -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <p class="eyebrow">KAIST STARTUP INSTITUTE · ONLINE LECTURE HUB</p>
+    <h1 id="hero-title">KAIST 창업원 최명재 교수의<br><span>온라인 강의를 한 곳에서</span></h1>
+    <p class="hero-sub">AI·테크, 창업·비즈니스 모델, 법·시험, 영문, 창업특강 — 지금까지 제작한 모든 인강을 검색하고,
+      과정을 펼쳐 <b>강의를 클릭하면 바로</b> 들을 수 있습니다.</p>
+
+    <dl class="kpi-bar" id="kpi-bar" aria-label="전체 강의 요약">
+      <div class="kpi">
+        <dt>강좌</dt>
+        <dd><b id="kpi-courses">–</b><span class="unit">개</span></dd>
+        <p class="kpi-sub" id="kpi-courses-sub">&nbsp;</p>
+      </div>
+      <div class="kpi">
+        <dt>강의</dt>
+        <dd><b id="kpi-lectures">–</b><span class="unit">개</span></dd>
+        <p class="kpi-sub" id="kpi-lectures-sub">&nbsp;</p>
+      </div>
+      <div class="kpi">
+        <dt>슬라이드</dt>
+        <dd><b id="kpi-slides">–</b><span class="unit">장</span></dd>
+        <p class="kpi-sub" id="kpi-slides-sub">&nbsp;</p>
+      </div>
+      <div class="kpi kpi-time">
+        <dt>총 재생 시간</dt>
+        <dd><b id="kpi-time">–</b></dd>
+        <p class="kpi-sub" id="kpi-time-sub">&nbsp;</p>
+      </div>
+    </dl>
+    <p class="kpi-note" id="kpi-note"></p>
+  </section>
+
+  <!-- ───────────── 이어 듣기 / 최근 시청 ───────────── -->
+  <section class="recent" id="recent" aria-labelledby="recent-title" hidden>
+    <div class="recent-in">
+      <div class="recent-main">
+        <p class="eyebrow" id="recent-title">이어 듣기</p>
+        <p class="recent-now" id="recent-now"></p>
+        <div class="recent-actions">
+          <button class="btn btn-primary btn-sm" id="recent-play" type="button">▶ 이어서 듣기</button>
+          <div class="recent-chips" id="recent-chips" aria-label="최근에 열어본 강의"></div>
+        </div>
+      </div>
+      <div class="recent-progress">
+        <span class="rp-num"><b id="done-count">0</b> / <span id="done-total">0</span></span>
+        <span class="rp-label">완료 강의</span>
+        <button class="link-btn" id="done-clear" type="button" hidden>기록 지우기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 검색 · 카테고리 필터 ───────────── -->
+  <section class="controls" id="courses" aria-label="강의 찾기">
+    <div class="search-row">
+      <div class="search-box">
+        <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="search" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+               placeholder="강의명·키워드·슬라이드 제목 검색 (예: Palsgraf, 유닛 이코노믹스, 클로드, 린 캔버스)"
+               aria-label="강의 검색">
+        <button class="search-clear" id="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+    </div>
+    <div class="chips" id="cat-chips" role="tablist" aria-label="카테고리 필터"></div>
+    <p class="result-line" id="result-line" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ───────────── 과정 카드 그리드 ───────────── -->
+  <section class="grid-wrap" aria-label="강좌 목록">
+    <div class="course-grid" id="course-grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p class="empty-ico" aria-hidden="true">🔍</p>
+      <p class="empty-title">조건에 맞는 강의가 없습니다.</p>
+      <p class="empty-desc">다른 검색어를 입력하거나 카테고리를 <b>전체</b>로 바꿔 보세요.</p>
+      <button class="btn btn-outline btn-sm" id="empty-reset" type="button">검색·필터 초기화</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div><b>KAIST 창업원 최명재 교수</b> · 통합 인강 허브</div>
+    <div class="foot-right" id="foot-right">2027-01-01 기준 · 각 강의의 수치는 실제 강의 데이터 파일과 오디오 파일 실측값입니다.</div>
+  </div>
+</footer>
+
+<!-- ───────────── 내장 강의 뷰어 모달 ───────────── -->
+<div class="modal" id="viewer" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="viewer-panel" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <header class="viewer-head">
+      <div class="vh-left">
+        <p class="vh-course" id="viewer-course"></p>
+        <h2 class="vh-title" id="viewer-title"></h2>
+      </div>
+      <div class="vh-actions">
+        <a class="btn btn-primary btn-sm" id="viewer-open" href="#" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+        <span class="pdff" id="viewer-pdf-wrap" hidden>
+          <a class="btn btn-outline btn-sm" id="viewer-pdf" href="#" target="_blank" rel="noopener">PDF 열기</a>
+          <a class="btn btn-ghost btn-sm" id="viewer-pdf-dl" href="#" download>PDF 다운로드 ↓</a>
+        </span>
+        <button class="icon-btn" id="viewer-close" type="button" aria-label="강의 뷰어 닫기">✕</button>
+      </div>
+    </header>
+    <div class="viewer-note" id="viewer-note" hidden></div>
+    <div class="viewer-body">
+      <iframe id="viewer-frame" title="강의 내장 뷰어" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="viewer-loading" id="viewer-loading"><span class="spinner" aria-hidden="true"></span>강의를 불러오는 중…</div>
+      <div class="viewer-fallback" id="viewer-fallback" hidden>
+        <p class="vf-title">이 강의 사이트는 내장 표시(iframe)를 허용하지 않습니다.</p>
+        <p class="vf-desc" id="viewer-fallback-desc"></p>
+        <a class="btn btn-primary" id="viewer-fallback-open" href="#" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+      </div>
+    </div>
+    <footer class="viewer-foot">
+      <div class="vf-nav">
+        <button class="btn btn-ghost btn-sm" id="viewer-prev" type="button">← 이전 강의</button>
+        <span class="vf-pos" id="viewer-pos"></span>
+        <button class="btn btn-ghost btn-sm" id="viewer-next" type="button">다음 강의 →</button>
+      </div>
+      <label class="vf-done"><input type="checkbox" id="viewer-done"><span>완료로 표시</span></label>
+    </footer>
+  </div>
+</div>
+
+<script src="assets/courses.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
