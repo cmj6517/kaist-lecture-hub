@@ -112,19 +112,21 @@ projects/kaist-lecture-hub/
 - 집계 데이터 추출: `qa/kaist_lecture_hub/extract_courses.py` → `extracted.json`, `build_courses_js.py` → `assets/courses.js`
 - iframe 임베드 실측: `qa/kaist_lecture_hub/test_iframe.py` → `iframe_test.json`
 
-### 최종 QA 결과 (2027-01-01)
+### 최종 QA 결과 (2027-01-01 · 가톨릭대 특강 제외 후)
 
 | 환경 | 결과 | 리포트 |
 |---|---|---|
-| 로컬 (`http.server`, 데스크톱 1440×900 + 모바일 390×844) | **192 / 192 PASS** | `qa/kaist_lecture_hub/report_local.json` |
-| **Vercel 라이브** https://kaist-lecture-hub.vercel.app | **192 / 192 PASS** | `qa/kaist_lecture_hub/report_vercel.json` |
-| **GitHub Pages 라이브** https://cmj6517.github.io/kaist-lecture-hub | **192 / 192 PASS** | `qa/kaist_lecture_hub/report_pages.json` |
+| 로컬 (`http.server`, 데스크톱 1440×900 + 모바일 390×844) | **185 / 185 PASS** | `qa/kaist_lecture_hub/report_local.json` |
+| **Vercel 라이브** https://kaist-lecture-hub.vercel.app | **185 / 185 PASS** | `qa/kaist_lecture_hub/report_vercel.json` |
+| **GitHub Pages 라이브** https://cmj6517.github.io/kaist-lecture-hub | **185 / 185 PASS** | `qa/kaist_lecture_hub/report_pages.json` |
 
-- 57개 강의 전수 클릭 → 모달 제목 · iframe src(딥링크) · 새 창 링크 · PDF 링크 **57/57 일치**
-- 과정별 내장 iframe 실제 로드 **8/8** (iframe 문서 제목·본문 확인)
-- PDF **56종 HEAD 200** (`application/pdf`), 과정 대표 사이트 8개 GET 200
+- KPI **7개 과정 · 56개 강의 · 874장 · 12시간 58분 49초(오디오 56편)**, 필터 칩 `전체 7 · AI·테크 5 · 창업·BM 3 · 법·시험 1 · 영문 1` (특강 칩 없음)
+- 가톨릭대 창업특강 카드·문구 없음, 검색 “가톨릭대” → 0개 과정(빈 상태)
+- 56개 강의 전수 클릭 → 모달 제목 · iframe src(딥링크) · 새 창 링크 · PDF 링크 **56/56 일치**
+- 과정별 내장 iframe 실제 로드 **7/7** (iframe 문서 제목·본문 확인)
+- PDF **55종 HEAD 200** (`application/pdf`), 과정 대표 사이트 7개 GET 200
 - 콘솔 오류(허브·내장 iframe) **0** · 페이지 오류 **0** · 요청 실패 **0** · 4xx/5xx **0** · 가로 넘침 **0**
-- 스크린샷: `downloads/kaist-lecture-hub-desktop.png`(1440px 전체), `downloads/kaist-lecture-hub-mobile.png`(390px @2x 전체), `downloads/kaist-lecture-hub-player.png`(1440×900, Torts 제3강 내장 뷰어)
+- 스크린샷: `downloads/kaist-lecture-hub-desktop-v2.png`(1440px 전체), `downloads/kaist-lecture-hub-mobile-v2.png`(390px @2x 전체), `downloads/kaist-lecture-hub-player-v2.png`(1440×900, Torts 제3강 내장 뷰어)
 
 ---
 
