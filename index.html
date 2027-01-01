@@ -10,9 +10,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23004191'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='900' text-anchor='middle' fill='%23fff' font-family='Arial'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
+<script>try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window&&'requestAnimationFrame' in window){document.documentElement.classList.add('motion-ok');}}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<!-- 상단 스크롤 진행 바 -->
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
 <header class="site-header" id="site-header">
   <div class="header-in">
@@ -34,36 +38,140 @@
 </header>
 
 <main id="main">
-  <!-- ───────────── 히어로 + KPI ───────────── -->
+  <!-- ───────────── 히어로 + 3D 쇼케이스 + KPI ───────────── -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <p class="eyebrow">KAIST STARTUP INSTITUTE · ONLINE LECTURE HUB</p>
-    <h1 id="hero-title">KAIST 창업원 최명재 교수의<br><span>온라인 강의를 한 곳에서</span></h1>
-    <p class="hero-sub">AI·테크, 창업·비즈니스 모델, 법·시험, 영문 — 지금까지 제작한 모든 인강을 검색하고,
-      과정을 펼쳐 <b>강의를 클릭하면 바로</b> 들을 수 있습니다.</p>
+    <!-- 배경: 오로라 블롭 + 흐르는 그리드 메쉬 -->
+    <div class="hero-bg" aria-hidden="true">
+      <span class="hb-blob hb-a"></span>
+      <span class="hb-blob hb-b"></span>
+      <span class="hb-blob hb-c"></span>
+      <span class="hb-grid"></span>
+      <span class="hb-beam"></span>
+    </div>
+
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">KAIST STARTUP INSTITUTE · ONLINE LECTURE HUB</p>
+        <h1 id="hero-title">KAIST 창업원 최명재 교수의<br><span>온라인 강의를 한 곳에서</span></h1>
+        <p class="hero-sub">AI·테크, 창업·비즈니스 모델, 법·시험, 영문 — 지금까지 제작한 모든 인강을 검색하고,
+          과정을 펼쳐 <b>강의를 클릭하면 바로</b> 들을 수 있습니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg hero-cta-main" href="#courses">지금 바로 수강하기 <span class="cta-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline btn-lg" href="#all-courses">전체 강의 둘러보기</a>
+        </div>
+      </div>
+
+      <!-- 3D 플로팅 강의 카드 쇼케이스 (장식용 — 아래 과정 카드에서 똑같이 열 수 있습니다) -->
+      <div class="hero-stage" id="hero-stage" aria-hidden="true">
+        <div class="stage-deck" id="stage-deck">
+          <button class="show-card sc-2" type="button" tabindex="-1" data-nav-course="torts" style="--x:6px;--y:26px;--w:208px;--z:3;--ry:15deg;--rx:4deg;--rz:-4deg;--depth:.55;--d:-1.2s;--dur:6.8s">
+            <span class="sc-par"><span class="sc-bob">
+              <img src="assets/covers/torts.jpg" alt="" width="640" height="360">
+              <span class="sc-label"><b>Torts 6강</b><em>법·시험 · 6강 · 72장</em></span>
+            </span></span>
+          </button>
+          <button class="show-card sc-3" type="button" tabindex="-1" data-nav-course="dark-factory" style="--x:268px;--y:2px;--w:226px;--z:4;--ry:-16deg;--rx:6deg;--rz:3deg;--depth:.7;--d:-2.6s;--dur:7.4s">
+            <span class="sc-par"><span class="sc-bob">
+              <img src="assets/covers/dark-factory.jpg" alt="" width="640" height="360">
+              <span class="sc-label"><b>다크 팩토리 &amp; 피지컬 AI</b><em>AI·테크 · 10강 · 120장</em></span>
+            </span></span>
+          </button>
+          <button class="show-card sc-4" type="button" tabindex="-1" data-nav-course="ai-literacy" style="--x:-10px;--y:206px;--w:182px;--z:2;--ry:19deg;--rx:2deg;--rz:-2deg;--depth:.35;--d:-3.4s;--dur:6.2s">
+            <span class="sc-par"><span class="sc-bob">
+              <img src="assets/covers/ai-literacy.jpg" alt="" width="640" height="360">
+              <span class="sc-label"><b>AI 리터러시 3강</b><em>AI·테크 · 3강 · 36장</em></span>
+            </span></span>
+          </button>
+          <button class="show-card sc-5" type="button" tabindex="-1" data-nav-course="ai-marketing" style="--x:318px;--y:188px;--w:186px;--z:5;--ry:-19deg;--rx:4deg;--rz:3deg;--depth:.45;--d:-.7s;--dur:6.6s">
+            <span class="sc-par"><span class="sc-bob">
+              <img src="assets/covers/ai-marketing.jpg" alt="" width="640" height="360">
+              <span class="sc-label"><b>AI 마케팅 3강</b><em>AI·테크 · 3강 · 36장</em></span>
+            </span></span>
+          </button>
+          <button class="show-card sc-1" type="button" tabindex="-1" data-nav-course="ai-agent-bm" style="--x:98px;--y:118px;--w:304px;--z:8;--ry:-9deg;--rx:5deg;--rz:0deg;--depth:1.2;--d:0s;--dur:6.4s">
+            <span class="sc-par"><span class="sc-bob">
+              <img src="assets/covers/ai-agent-bm.jpg" alt="" width="640" height="360">
+              <span class="sc-label"><b>AI 에이전트 BM 20강</b><em>창업·BM · 20강 · 390장</em></span>
+            </span></span>
+          </button>
+          <button class="show-card sc-6" type="button" tabindex="-1" data-nav-course="ai-agent-bm-en" style="--x:16px;--y:316px;--w:222px;--z:6;--ry:9deg;--rx:8deg;--rz:1deg;--depth:.8;--d:-4.1s;--dur:7.8s">
+            <span class="sc-par"><span class="sc-bob">
+              <img src="assets/covers/ai-agent-bm-en.jpg" alt="" width="640" height="360">
+              <span class="sc-label"><b>AI Agent BM (English)</b><em>영문 · 10강 · 170장</em></span>
+            </span></span>
+          </button>
+          <button class="show-card sc-7" type="button" tabindex="-1" data-nav-course="solopreneur-w1" style="--x:262px;--y:296px;--w:204px;--z:6;--ry:-10deg;--rx:7deg;--rz:-2deg;--depth:.9;--d:-2s;--dur:7.1s">
+            <span class="sc-par"><span class="sc-bob">
+              <img src="assets/covers/solo.jpg" alt="" width="640" height="360">
+              <span class="sc-label"><b>1인 창업가 과정 1주차</b><em>창업·BM · 4강 · 50장</em></span>
+            </span></span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <dl class="kpi-bar" id="kpi-bar" aria-label="전체 강의 요약">
       <div class="kpi">
         <dt>강좌</dt>
-        <dd><b id="kpi-courses">–</b><span class="unit">개</span></dd>
+        <dd><span class="kpi-num"><b id="kpi-courses">–</b><span class="kpi-roll" aria-hidden="true"></span></span><span class="unit">개</span></dd>
         <p class="kpi-sub" id="kpi-courses-sub">&nbsp;</p>
       </div>
       <div class="kpi">
         <dt>강의</dt>
-        <dd><b id="kpi-lectures">–</b><span class="unit">개</span></dd>
+        <dd><span class="kpi-num"><b id="kpi-lectures">–</b><span class="kpi-roll" aria-hidden="true"></span></span><span class="unit">개</span></dd>
         <p class="kpi-sub" id="kpi-lectures-sub">&nbsp;</p>
       </div>
       <div class="kpi">
         <dt>슬라이드</dt>
-        <dd><b id="kpi-slides">–</b><span class="unit">장</span></dd>
+        <dd><span class="kpi-num"><b id="kpi-slides">–</b><span class="kpi-roll" aria-hidden="true"></span></span><span class="unit">장</span></dd>
         <p class="kpi-sub" id="kpi-slides-sub">&nbsp;</p>
       </div>
       <div class="kpi kpi-time">
         <dt>총 재생 시간</dt>
-        <dd><b id="kpi-time">–</b></dd>
+        <dd><span class="kpi-num"><b id="kpi-time">–</b><span class="kpi-roll" aria-hidden="true"></span></span></dd>
         <p class="kpi-sub" id="kpi-time-sub">&nbsp;</p>
       </div>
     </dl>
     <p class="kpi-note" id="kpi-note"></p>
+  </section>
+
+  <!-- ───────────── 듀얼 티커 리본: 과정·키워드 (클릭 시 해당 과정 열기) ───────────── -->
+  <section class="ribbon-band" aria-hidden="true">
+    <div class="ribbon" data-dir="l">
+      <div class="ribbon-track">
+        <div class="ribbon-group">
+          <button class="rb-item rb-course" type="button" tabindex="-1" data-nav-course="ai-agent-bm"><i>창업·BM</i>AI 에이전트 BM 20강</button>
+          <button class="rb-item rb-course" type="button" tabindex="-1" data-nav-course="dark-factory"><i>AI·테크</i>다크 팩토리 &amp; 피지컬 AI 10강</button>
+          <button class="rb-item rb-course" type="button" tabindex="-1" data-nav-course="torts"><i>법·시험</i>미국 변호사시험 Torts 6강</button>
+          <button class="rb-item rb-course" type="button" tabindex="-1" data-nav-course="ai-marketing"><i>AI·테크</i>AI 마케팅 자동화 시스템 3강</button>
+          <button class="rb-item rb-course" type="button" tabindex="-1" data-nav-course="ai-literacy"><i>AI·테크</i>AI 리터러시 &amp; 실전 프롬프트 3강</button>
+          <button class="rb-item rb-course" type="button" tabindex="-1" data-nav-course="ai-agent-bm-en"><i>영문</i>AI Agent BM (English) 10강</button>
+          <button class="rb-item rb-course" type="button" tabindex="-1" data-nav-course="solopreneur-w1"><i>창업·BM</i>1인 창업가 과정 1주차 4강</button>
+        </div>
+      </div>
+    </div>
+    <div class="ribbon ribbon-key" data-dir="r">
+      <div class="ribbon-track">
+        <div class="ribbon-group">
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="torts">Palsgraf</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="dark-factory">피지컬 AI</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-agent-bm">유닛 이코노믹스</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-marketing">클로드</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-literacy">프롬프트 엔지니어링</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-agent-bm-en">Customer Segments</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="solopreneur-w1">솔로프리너</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-agent-bm">린 캔버스</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="dark-factory">다크 팩토리</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-agent-bm">JTBD</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="torts">Negligence</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-marketing">마케팅 자동화</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-agent-bm-en">Unit Economics</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="dark-factory">VLA</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="solopreneur-w1">마이크로 SaaS</button>
+          <button class="rb-item rb-key" type="button" tabindex="-1" data-nav-course="ai-literacy">AI 리터러시</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ───────────── 이어 듣기 / 최근 시청 ───────────── -->
@@ -101,7 +209,7 @@
   </section>
 
   <!-- ───────────── 과정 카드 그리드 ───────────── -->
-  <section class="grid-wrap" aria-label="강좌 목록">
+  <section class="grid-wrap" id="all-courses" aria-label="강좌 목록">
     <div class="course-grid" id="course-grid"></div>
     <div class="empty" id="empty" hidden>
       <p class="empty-ico" aria-hidden="true">🔍</p>
@@ -160,5 +268,6 @@
 
 <script src="assets/courses.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>

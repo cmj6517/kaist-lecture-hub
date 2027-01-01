@@ -52,21 +52,24 @@
 | 뷰어 모달 | `새 창에서 열기 ↗`(원본 사이트 딥링크) · `PDF 열기` · `PDF 다운로드`(그 강의 PDF가 실제 있을 때만) · 이전/다음 강의 · 완료로 표시 · Esc/배경 클릭으로 닫기(iframe을 `about:blank`로 돌려 소리 중지) |
 | 최근 시청 / 이어 듣기 | `localStorage`(`kaist-lecture-hub.v1`)에 마지막 강의·최근 6건·완료 표시 저장. 상단 `이어 듣기` 카드 + 최근 강의 칩, 카드별 `완료 n / N` 진행률 |
 | 딥링크 | `#/view/<과정 id>/<강의 번호>` 예: `…/#/view/ai-agent-bm-en/7` 로 바로 뷰어 열기 |
-| 반응형 | 데스크톱 1440×900 · 모바일 390×844 (가로 넘침 0). 모바일은 카드 1열·뷰어 전체 화면 |
-| 접근성 | 시맨틱 헤더/내비게이션, `aria-expanded`·`aria-selected`·`role=dialog`, 키보드(Enter/Space로 열기, `Esc` 닫기, `←`/`→` 강의 이동, `/` 검색 포커스), `prefers-reduced-motion` |
+| 프리미엄 모션 | 외부 라이브러리 없이 CSS GPU 가속(`transform`/`opacity`) + Vanilla JS `IntersectionObserver`/`requestAnimationFrame`만으로 구현 — ① 오로라·그리드 메쉬가 흐르는 화이트 히어로 + **7개 과정 3D 플로팅 쇼케이스**(마우스 패럴랙스·스크롤 패럴랙스·호버 시 앞으로 튀어나옴, 클릭하면 해당 과정 펼침) ② 헤드라인·서브카피·CTA 스태거 등장 + `지금 바로 수강하기` / `전체 강의 둘러보기` CTA ③ KPI **카운트업**(`0 → 7 · 56 · 874 · 12시간 58분 49초`) — 실제 값은 DOM에 항상 그대로 두고 표시만 롤러 레이어로 굴린다 ④ 과정·키워드 **듀얼 티커 리본**(양방향 흐름·호버 일시정지·클릭 시 해당 과정 열기) ⑤ 과정 카드 **스크롤 리빌**(IntersectionObserver 스태거) + 데스크톱 **3D 틸트·KAIST 블루 스포트라이트** + 썸네일 호버 시 재생 아이콘·줌인 ⑥ 상단 **스크롤 진행 바** + 스크롤 시 블러·쉐도우가 진해지는 스티키 글래스 헤더 |
+| 모션 안정성 | `prefers-reduced-motion: reduce`에서 모든 모션·숨김 상태 해제(카드 100% 즉시 표시, 카운트업·리본 정지). JS/IO가 없거나 `html.motion-ok`가 없으면 숨김 스타일을 아예 적용하지 않고, IntersectionObserver와 별개로 스크롤·rAF 백업 리빌이 있어 `opacity: 0` 상태로 멈추지 않는다 |
+| 반응형 | 데스크톱 1440×900 · 모바일 390×844 (가로 넘침 0). 모바일은 카드 1열·뷰어 전체 화면, 3D 쇼케이스는 축소(0.64배)해 스택 |
+| 접근성 | 시맨틱 헤더/내비게이션, `aria-expanded`·`aria-selected`·`role=dialog`, 키보드(Enter/Space로 열기, `Esc` 닫기, `←`/`→` 강의 이동, `/` 검색 포커스), `prefers-reduced-motion` (장식용 쇼케이스·리본은 `aria-hidden` + `tabindex=-1`, 같은 기능을 아래 과정 카드에서 키보드로 모두 제공) |
 
 ## 폴더 구조
 
 ```
 projects/kaist-lecture-hub/
-├── index.html                 # 셸(헤더·히어로·KPI·이어 듣기·검색/필터·카드 그리드·뷰어 모달·푸터)
+├── index.html                 # 셸(헤더·진행 바·히어로 3D 쇼케이스·KPI·티커 리본·이어 듣기·검색/필터·카드 그리드·뷰어 모달·푸터)
 ├── assets/
 │   ├── courses.js             # ★ 단일 데이터 파일 (window.HUB_DATA) — 과정 7개·강의 56개·슬라이드 제목 874개
-│   ├── app.js                 # 검색·필터·펼침·뷰어 모달·딥링크·최근 시청/완료(localStorage)
-│   ├── styles.css             # 화이트 + KAIST 블루(#004191) 디자인 시스템, 반응형
+│   ├── app.js                 # 검색·필터·펼침·뷰어 모달·딥링크·최근 시청/완료(localStorage)·HubNav.openCourse
+│   ├── motion.js              # 프리미엄 모션: 진행 바·히어로 패럴랙스·KPI 카운트업·티커 리본·스크롤 리빌·3D 틸트
+│   ├── styles.css             # 화이트 + KAIST 블루(#004191) 디자인 시스템, 모션·반응형
 │   ├── kaist-logo.png         # KAIST 공식 로고 (kaist-us-bar-torts-6에서 복사)
 │   ├── fonts/PretendardVariable.woff2
-│   └── covers/*.jpg           # 과정 대표 커버 7장(첫 슬라이드, 640×360)
+│   └── covers/*.jpg           # 과정 대표 커버 7장(첫 슬라이드, 640×360) — 카드·히어로 쇼케이스에 사용
 ├── vercel.json · .nojekyll
 └── README.md
 ```

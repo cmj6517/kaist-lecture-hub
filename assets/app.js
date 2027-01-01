@@ -310,6 +310,7 @@
         '<div class="cc-cover">' + cover +
           (badge ? '<span class="cc-badge badge-' + esc(cats[0] || 'ai') + '">' + esc(badge) + '</span>' : '') +
           ((c.lang || 'ko') === 'en' ? '<span class="cc-flag en">ENGLISH</span>' : '') +
+          '<span class="cc-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>' +
         '</div>' +
         '<div class="cc-body">' +
           '<h3 class="cc-title" id="cc-title-' + esc(c.id) + '">' + esc(c.title) + '</h3>' +
@@ -586,6 +587,29 @@
       e.preventDefault(); elSearch.focus();
     }
   });
+
+  /* ═════════════ 바깥 내비게이션(히어로 쇼케이스·리본) → 해당 과정 펼쳐 이동 ═════════════ */
+  function prefersReduced() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  function openCourseFromNav(cid) {
+    var c = BY_ID[cid]; if (!c) return;
+    var shown = visibleModel().shown.some(function (m) { return m.c.id === cid; });
+    if (!shown) {
+      // 필터·검색어 때문에 카드가 가려져 있으면 전체로 되돌린다
+      state.cat = 'all';
+      if (state.q) { state.q = ''; elSearch.value = ''; elSearchClear.hidden = true; }
+    }
+    state.expanded[cid] = true;
+    render();
+    var card = elGrid.querySelector('.course-card[data-id="' + cid + '"]');
+    if (!card) return;
+    try { card.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' }); }
+    catch (e) { card.scrollIntoView(); }
+    var tbtn = card.querySelector('[data-toggle]');
+    if (tbtn) { try { tbtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  window.HubNav = { openCourse: openCourseFromNav };
 
   /* ═════════════ 딥링크 (#/view/<과정>/<강의번호>) ═════════════ */
   function applyHashOnLoad() {
