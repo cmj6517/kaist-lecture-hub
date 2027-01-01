@@ -3,6 +3,7 @@
 지금까지 제작·배포한 **온라인 강의 포털 7개 과정(56개 강의 · 874장 슬라이드 · 총 12시간 58분 49초)** 을 한 곳에서 검색하고, 과정을 펼쳐 **강의를 클릭하면 바로 들을 수 있는** 통합 강의 허브입니다. (가톨릭대학교 창업특강은 허브에서 제외 — 별도 사이트로만 운영)
 
 - **화이트 바탕 · KAIST 블루 `#004191` · 우측 상단 KAIST 공식 로고 · 강사 표기 `KAIST 창업원 최명재 교수`**
+- **프리미엄 모션 리뉴얼(2027-01-01)** — 3D 플로팅 히어로 쇼케이스 · KPI 카운트업 · 듀얼 티커 리본 · 스크롤 리빌 · 3D 틸트/스포트라이트 · 스크롤 진행 바. 외부 라이브러리 없이 순수 CSS GPU 가속 + Vanilla JS(IntersectionObserver·requestAnimationFrame)만 사용
 - 정적 사이트(Vercel · GitHub Pages). 빌드 단계 없음.
 - **데이터 파일 하나(`assets/courses.js`)만 고치면** 새 강의(예: Contracts, 1인 창업가 2주차)를 한 항목 추가로 확장할 수 있습니다.
 
@@ -112,10 +113,12 @@ projects/kaist-lecture-hub/
   - 라이브: `… qa_hub.py https://kaist-lecture-hub.vercel.app` / `… qa_hub.py https://cmj6517.github.io/kaist-lecture-hub`
 - 검사 범위: KPI 수치, 카드 7개(제목·커버·메타·차단 안내), 필터 5종(개수·결과·특강 칩 없음), 검색 6종+가톨릭대 0건(결과·강조·슬라이드 일치), 빈 결과, 필터+검색 조합, 과정 7개 펼침과 **56개 강의 전수 행 내용·클릭(모달 제목·iframe src·새 창 링크·PDF 링크)**, 과정별 **iframe 실제 로드 7/7**, 뷰어 이전/다음·완료·Esc·iframe 정지, 최근 시청/이어 듣기·새로고침 유지·기록 지우기, 딥링크, **PDF 55종 HEAD 200**, 대표 사이트 7개 GET 200, 콘솔/페이지/요청/4xx 오류 0, 가로 넘침 0.
 - 결과 리포트: `qa/kaist_lecture_hub/report_{local,vercel,pages}.json`
+- 모션 검증: `qa/kaist_lecture_hub/check_motion.py` — 카운트업(롤러 동작 중에도 실제 DOM 값은 최종값)·진행 바·헤더 글래스·스크롤 리빌·3D 틸트/스포트라이트·리본 복제/호버 정지/클릭 → 과정 열기·쇼케이스 클릭 → 과정 열기·`prefers-reduced-motion: reduce` 18/18 PASS
+- 최종 스크린샷 생성: `qa/kaist_lecture_hub/make_shots.py [BASE_URL]`
 - 집계 데이터 추출: `qa/kaist_lecture_hub/extract_courses.py` → `extracted.json`, `build_courses_js.py` → `assets/courses.js`
 - iframe 임베드 실측: `qa/kaist_lecture_hub/test_iframe.py` → `iframe_test.json`
 
-### 최종 QA 결과 (2027-01-01 · 가톨릭대 특강 제외 후)
+### 최종 QA 결과 (2027-01-01 · 프리미엄 모션 리뉴얼 후)
 
 | 환경 | 결과 | 리포트 |
 |---|---|---|
@@ -129,7 +132,9 @@ projects/kaist-lecture-hub/
 - 과정별 내장 iframe 실제 로드 **7/7** (iframe 문서 제목·본문 확인)
 - PDF **55종 HEAD 200** (`application/pdf`), 과정 대표 사이트 7개 GET 200
 - 콘솔 오류(허브·내장 iframe) **0** · 페이지 오류 **0** · 요청 실패 **0** · 4xx/5xx **0** · 가로 넘침 **0**
-- 스크린샷: `downloads/kaist-lecture-hub-desktop-v2.png`(1440px 전체), `downloads/kaist-lecture-hub-mobile-v2.png`(390px @2x 전체), `downloads/kaist-lecture-hub-player-v2.png`(1440×900, Torts 제3강 내장 뷰어)
+- 모션: 로컬 `check_motion.py` **18 / 18 PASS** (reduced-motion 포함), 히어로·리본·카드 모션 추가 후에도 가로 넘침 0(데스크톱 1440 · 모바일 390)
+  - 참고: `qa_hub.py`의 “로딩 표시 종료” 검사는 iframe `load` 이벤트가 본문 파싱보다 늦게 오는 경우를 대비해 최대 3.75초까지 상태를 기다리도록만 보완(검사 의미 동일)
+- 스크린샷(라이브 Vercel 기준): `downloads/kaist-lecture-hub-motion-hero.png`(1440×900 히어로 첫 화면), `downloads/kaist-lecture-hub-motion-desktop.png`(1440px 전체), `downloads/kaist-lecture-hub-motion-mobile.png`(390px @2x 전체)
 
 ---
 
