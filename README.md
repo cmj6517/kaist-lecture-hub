@@ -138,6 +138,18 @@ projects/kaist-lecture-hub/
   - 참고: `qa_hub.py`의 “로딩 표시 종료” 검사는 iframe `load` 이벤트가 본문 파싱보다 늦게 오는 경우를 대비해 최대 3.75초까지 상태를 기다리도록만 보완(검사 의미 동일)
 - 스크린샷(라이브 Vercel 기준): `downloads/kaist-lecture-hub-motion-hero.png`(1440×900 히어로 첫 화면), `downloads/kaist-lecture-hub-motion-desktop.png`(1440px 전체), `downloads/kaist-lecture-hub-motion-mobile.png`(390px @2x 전체)
 
+### Torts 맨 마지막 이동 후 QA (2027-01-01 · 커밋 `cd9cab7`)
+
+| 환경 | 결과 | 리포트 |
+|---|---|---|
+| 로컬 (`http.server`) | **185 / 185 PASS** | `qa/kaist_lecture_hub/report_local.json` |
+| **Vercel 라이브** https://kaist-lecture-hub.vercel.app | **185 / 185 PASS** | `qa/kaist_lecture_hub/report_vercel.json` |
+| **GitHub Pages 라이브** https://cmj6517.github.io/kaist-lecture-hub | **185 / 185 PASS** | `qa/kaist_lecture_hub/report_pages.json` |
+
+- 카드 그리드 순서(라이브 2곳 실측): 다크 팩토리 → AI 리터러시 → AI 마케팅 → AI 에이전트 BM 20강 → AI Agent BM (English) → 1인 창업가 1주차 → **미국 변호사시험 Torts 6강(7번째, 맨 마지막)**
+- KPI **7개 과정 · 56개 강의 · 874장 · 12시간 58분 49초** 유지, 모션 `check_motion.py` **18 / 18 PASS**
+- 스크린샷: `downloads/kaist-lecture-hub-torts-last-grid.png`(1440px 전체), `downloads/kaist-lecture-hub-torts-last-bottom.png`(맨 아래 Torts 카드 뷰포트)
+
 ---
 
 KAIST 창업원 최명재 교수 — 「KAIST 통합 인강 허브」. 본문의 사례·수치는 각 강의 자료를 따릅니다.
