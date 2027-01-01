@@ -15,6 +15,12 @@
   var COURSES = DATA.courses.slice();
   var BY_ID = {};
   COURSES.forEach(function (c) { BY_ID[c.id] = c; });
+  /* 과정이 하나도 없는 카테고리(예: 제외된 특강)는 칩에서 자동으로 숨긴다 */
+  var CAT_HAS = {};
+  (DATA.categories || []).forEach(function (cat) {
+    if (cat.id === 'all') return;
+    CAT_HAS[cat.id] = COURSES.some(function (c) { return (c.cat || []).indexOf(cat.id) >= 0; });
+  });
 
   /* ───────────── 상태 ───────────── */
   var state = { q: '', cat: 'all', expanded: {}, done: {}, recent: [], last: null };
@@ -219,7 +225,9 @@
       if (allIn(courseHay(c), tokens)) return true;
       return c.lectures.some(function (l) { return allIn(lecHay(l), tokens); });
     });
-    var html = (DATA.categories || []).map(function (cat) {
+    var html = (DATA.categories || []).filter(function (cat) {
+      return cat.id === 'all' || CAT_HAS[cat.id];
+    }).map(function (cat) {
       var n = cat.id === 'all' ? pool.length : pool.filter(function (c) { return (c.cat || []).indexOf(cat.id) >= 0; }).length;
       var sel = state.cat === cat.id;
       return '<button class="chip" type="button" role="tab" data-cat="' + esc(cat.id) + '" aria-selected="' + (sel ? 'true' : 'false') + '">' +
